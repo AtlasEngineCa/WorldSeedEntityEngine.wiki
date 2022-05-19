@@ -148,3 +148,7 @@ This bone is used to display names, or a health bar over entities. This bone is 
 
 ### VFX
 VFX bones are used for animations. No entity is created for this bone type. Bones of this type can have their location queried from the model, using `Point getVFX(String name);`. This bone is primarily used for animation effects. In the [demo](https://github.com/WorldSeedMMO/WorldSeedEntityEngine/blob/master/src/test/java/GemGolem/GemGolemAttackGoal.java), there is an example attack which uses vfx bones to create particles when the attack is run.
+
+# States
+
+By default two model states exist - `hit` and `normal`. States define what texture is used when the model is drawn. `hit` is a variant of the `normal` texture with a red filter added. States can be set with `model.setState(String state);` An example of how to use states can be found [here](https://github.com/WorldSeedMMO/WorldSeedEntityEngine/blob/8709fa52a3d3f40f19237044aa6ab8dbffd0f682/src/test/java/GemGolem/GemGolemMob.java#L89)
