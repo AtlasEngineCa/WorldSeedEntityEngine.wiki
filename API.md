@@ -124,7 +124,7 @@ This plays an animation once, then runs the code from a callback when the animat
 
 
 ### Optimizing Entity Animations
-`void setUpdates(boolean updates);` can be used to turn off animations. This is useful for when an entity is not being animated. When updates are turned off, no position update packets will be sent to nearby players, and the entity will not move.
+`void setUpdates(boolean updates);` can be used to turn off animations. This is useful for when an entity does not need to be animated, ex. no players are nearby. When updates are turned off, no position update packets will be sent to nearby players, and the entity will not move.
 
 # Destroying a Multipart Entity
 ```
