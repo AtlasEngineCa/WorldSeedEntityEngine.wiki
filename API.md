@@ -1,4 +1,4 @@
-## A full example of the steps described below can be found here [Main.java](https://github.com/WorldSeedMMO/WorldSeedEntityEngine/blob/master/src/test/java/Main.java)
+## A full example of the steps described below can be found [here](https://github.com/WorldSeedMMO/WorldSeedEntityEngine/blob/master/src/test/java/Main.java)
 
 # Folder Structure
 ### Models Folder
