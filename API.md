@@ -1,3 +1,5 @@
+## A full example of the steps described below can be found here [Main.java](https://github.com/WorldSeedMMO/WorldSeedEntityEngine/blob/master/src/test/java/Main.java)
+
 # Folder Structure
 ### Models Folder
 `models/` is where you put your custom models. Each model must go in its own folder, with the model name as the folder name.
@@ -131,5 +133,3 @@ this.animationHandler.destroy();
 ```
 
 When you remove a multipart entity, **you must remove the model and animation handler**. If you don't destroy these objects, the model will continue to be rendered and animated after the master entity death.
-
-## A full example of the steps described above can be found here [Main.java](https://github.com/WorldSeedMMO/WorldSeedEntityEngine/blob/master/src/test/java/Main.java)
