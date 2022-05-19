@@ -1,1 +1,1 @@
-Welcome to the WorldSeedEntityEngine wiki!
+Welcome to the WSEE wiki!
