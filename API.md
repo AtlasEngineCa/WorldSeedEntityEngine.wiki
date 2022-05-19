@@ -135,3 +135,16 @@ this.animationHandler.destroy();
 ```
 
 When you remove a multipart entity, **you must remove the model and animation handler**. If you don't destroy these objects, the model will continue to be rendered and animated after the master entity death.
+
+# Bone Types
+### Part
+Part bones are the bones used to render the model. All bones are this type be default.
+
+### Hitbox
+This is a bone that has the name format `hitbox_<size>_<anything else here>`. This bone will be rendered as a hitboxes with the given size. Hitboxes move with animations just like all the other bones, allowing for precise hitboxes. Any number of hitboxes can exist.
+
+### Nametag
+This bone is used to display names, or a health bar over entities. This bone is optional, and only one can exist. Bones will become this type when given the name `nametag`.
+
+### VFX
+VFX bones are used for animations. No entity is created for this bone type. Bones of this type can have their location queried from the model, using `Point getVFX(String name);`. This bone is primarily used for animation effects. In the [demo](https://github.com/WorldSeedMMO/WorldSeedEntityEngine/blob/master/src/test/java/GemGolem/GemGolemAttackGoal.java), there is an example attack which uses vfx bones to create particles when the attack is run.
