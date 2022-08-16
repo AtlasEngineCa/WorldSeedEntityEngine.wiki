@@ -2,14 +2,7 @@
 
 # Folder Structure
 ### Models Folder
-`models/` is where you put your custom models. Each model must go in its own folder, with the model name as the folder name.
-In the demo server you can see that `models/` can be found, and within the folder there is another folder with the name `gem_golem`, for the gem golem model.
-
-Each model folder must contain 3 files:
-- `model.animation.json` File containing the animations
-- `model.geo.json` File contain the model data
-- `texture.png` File contain the model textures
-
+`bbmodel/` is where you put your custom models. In the demo server you can see that `models/` can be found, and within the folder there is a file with the name `gem_golem.bbmodel`, for the gem golem model.
 
 # Generating a Resource Pack
 
