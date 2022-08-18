@@ -14,4 +14,4 @@ These are rotations, on different axis. In 3d space there are x, y and z axis. Y
 `Resource Packs` are used to change how certain aspects of Minecraft appear and sound. Using resource packs, items can be retextured in to other items.
 
 # Textures
-Minecraft uses textures to define how items appear in game. Textures are 2d `.png` images
+Minecraft uses textures to define how items appear in game. Textures are `.png` images
