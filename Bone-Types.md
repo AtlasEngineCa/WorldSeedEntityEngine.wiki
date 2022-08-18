@@ -1,4 +1,3 @@
-# Bone Types
 ### Part
 Part bones are the bones used to render the model. All bones are this type be default.
 
