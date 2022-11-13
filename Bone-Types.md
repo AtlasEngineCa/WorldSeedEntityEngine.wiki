@@ -12,3 +12,6 @@ VFX bones are used for animations. No entity is created for this bone type. Bone
 
 ### Head
 Head bones are for a head that move separately from the body. Name this bone `head`. To set the head bone rotation, use `setHeadRotation` on your extended `GenericModelImpl` object.
+
+### Seat
+Seat bones are where the riding entity will sit. One bone can be this type, and it is called `seat`.
