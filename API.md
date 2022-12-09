@@ -115,12 +115,6 @@ This is used to stop an animation that is repeating.
 #### void playOnce(String animation, Consumer<Void> cb);
 This plays an animation once, then runs the code from a callback when the animation is complete.
 
-
-### Optimizing Entity Animations
-`void setUpdates(boolean updates);` can be used to turn off animations. This is useful for when an entity does not need to be animated, ex. no players are nearby. When updates are turned off, no position update packets will be sent to nearby players, and the entity will not move.
-
-An example of this concept in use can be found [here](https://github.com/WorldSeedMMO/WorldSeedEntityEngine/blob/master/src/test/java/GemGolem/GemGolemActivateGoal.java)
-
 # Destroying a Multipart Entity
 ```
 this.model.destroy();
