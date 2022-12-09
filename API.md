@@ -125,4 +125,4 @@ When you remove a multipart entity, **you must remove the model and animation ha
 
 # States
 
-By default two model states exist - `hit` and `normal`. States define what texture is used when the model is drawn. `hit` is a variant of the `normal` texture with a red filter added. States can be set with `model.setState(String state);` An example of how to use states can be found [here](https://github.com/WorldSeedMMO/WorldSeedEntityEngine/blob/8709fa52a3d3f40f19237044aa6ab8dbffd0f682/src/test/java/GemGolem/GemGolemMob.java#L89)
+By default three model states exist - `hit`, `invisible` and `normal`. States define what texture is used when the model is drawn. `hit` is a variant of the `normal` texture with a red filter added. Invisible is a state where the model is not shown. States can be set with `model.setState(String state);` An example of how to use states can be found [here](https://github.com/WorldSeedMMO/WorldSeedEntityEngine/blob/8709fa52a3d3f40f19237044aa6ab8dbffd0f682/src/test/java/GemGolem/GemGolemMob.java#L89)
