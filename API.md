@@ -3,7 +3,7 @@
 
 # Folder Structure
 ### Models Folder
-`bbmodel/` is where you put your custom models. In the demo server you can see that `models/` can be found, and within the folder there is a file with the name `gem_golem.bbmodel`, for the gem golem model.
+`bbmodel/` is where you put your custom models. In the demo server you can see that `models/` can be found, and within the folder there is a file with the name `steve.bbmodel`, for the steve model.
 
 # Generating a Resource Pack
 
