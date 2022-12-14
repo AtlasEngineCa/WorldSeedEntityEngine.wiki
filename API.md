@@ -1,4 +1,5 @@
-## A full example of the steps described below can be found [here](https://github.com/WorldSeedMMO/WorldSeedEntityEngine/blob/master/src/test/java/Main.java)
+
+## A full example of the steps described below can be found [here](https://github.com/WorldSeedGames/WorldSeedEntityEngine/blob/master/src/test/java/Main.java)
 
 # Folder Structure
 ### Models Folder
@@ -27,82 +28,52 @@ ModelEngine.loadMappings(BASE_PATH.resolve("model_mappings.json"), MODEL_PATH);
 
 Specify where your models are located, and where your mapping file is.
 
-# Creating a Multipart Entity
+# Creating a Model
 
 The example below can be found in the `test` folder.
 
 ```
-public class GemGolemModel extends GenericModelImpl {
-    private static final String id = "gem_golem";
-
-    @Override
-    public String getId() {
-        return id;
-    }
-
-    public void init(@Nullable Instance instance, @NotNull Pos position, LivingEntity masterEntity, LivingEntity nametag) {
-        super.init(instance, position, ModelEngine.RenderType.ZOMBIE, masterEntity, nametag);
-    }
+public class Minimal extends GenericModelImpl {  
+    @Override  
+  public String getId() {  
+        return "steve.bbmodel";  
+  }  
+  
+    public void init(@Nullable Instance instance, @NotNull Pos position, LivingEntity masterEntity) {  
+        super.init(instance, position, new ModelConfig(  
+                ModelConfig.ModelType.ARMOUR_STAND,  
+  ModelConfig.InterpolationType.POSITION_INTERPOLATION,  
+  ModelConfig.Size.NORMAL,  
+  ModelConfig.ItemSlot.HEAD  
+  ), masterEntity);  
+  }  
 }
 ```
 
-To create a model you must define the model ID. This is the name of the folder that the model is inside of. For example, in the demo server there is a folder `models/gem_golem`, and this ID is `gem_golem`.
+To create a model you must define the model ID. This is the name of the folder that the model is inside of. For example, in the demo server there is a folder `models/steve.bbmodel`, and this ID is `steve.bbmodel`.
 
-Here you can also define the `RenderType`. This specifies what type of entity to use for drawing the bones. Unless your model is designed to use zombies, use `ARMOR_STAND` here
+Here you can also define the `ModelConfig`. This specifies the configuration of the model. Using `ModelConfig.defaultConfig` is suggested.
 
 # Spawning Multipart Entities
 
 Multipart entities can now be spawned.
 ```
-GenericModel model = new GemGolemModel();
-model.init(instance, pos, master_entity);
+var model = new Minimal();  
+model.init(instance, pos, masterEntity);
 ```
 
-Start by creating a new instance of the model that you would like to spawn. In this example we call `new GemGolemModel()` to create the gem golem entity.
+Start by creating a new instance of the model that you would like to spawn. In this example we call `new Minimal()` to create the minimal example.
 
 Next, initiate the model. This will spawn the entity in the instance and position specified. master_entity is used to define which entity is used to control mob health, physics, and pathfinding. Any living entity can be passed as the master entity.
 
 # Animating the Multipart Entity
 
 ### Creating an Animation Handler
+
+This will create the animation handler and link it to the provided model.
 ```
-public class AnimationHandlerGemGolem extends AnimationHandlerImpl {
-    private static final Map<String, Integer> ANIMATION_PRIORITIES = Map.ofEntries(
-            entry("idle_extended", 5),
-            entry("idle_retracted", 4),
-            entry("walk", 3),
-            entry("attack", 2),
-            entry("attack_near", 1),
-            entry("death", 0),
-            entry("retract", -1),
-            entry("extend", -2));
-
-    public AnimationHandlerGemGolem(GenericModel model) {
-        super(model);
-    }
-
-    @Override
-    public Map<String, Integer> animationPriorities() {
-        return ANIMATION_PRIORITIES;
-    }
-}
-```
-First you must create an animation handler. This will define the priority of animations. Entities can have any number of animations, but they must all have their own priority number, and they must have an entry in their `model.animation.json` file.
-
-Animation priority defines the order in which animations will be played. For example, if you have `idle` with priority 5 and `attack` with priority 4 and play both on repeat, `attack` will be played multiple times and `idle` will never be played.
-
-### Attaching an animation handler to a model
-
-```
-AnimationHandler animationHandler = new AnimationHandlerGemGolem(model);
-```
-This will create an animation handler for a model
-
-### Setting an Idle Animation
-
-It is highly suggested that you run the idle animation after creating the animation handler.
-```
-animationHandler.playRepeat("idle");
+var animationHandler = new AnimationHandlerImpl(model);  
+animationHandler.playRepeat("dab");
 ```
 
 ### Running Animations
@@ -117,12 +88,12 @@ This plays an animation once, then runs the code from a callback when the animat
 
 # Destroying a Multipart Entity
 ```
-this.model.destroy();
-this.animationHandler.destroy();
+model.destroy();
+animationHandler.destroy();
 ```
 
 When you remove a multipart entity, **you must remove the model and animation handler**. If you don't destroy these objects, the model will continue to be rendered and animated after the master entity death.
 
 # States
 
-By default three model states exist - `hit`, `invisible` and `normal`. States define what texture is used when the model is drawn. `hit` is a variant of the `normal` texture with a red filter added. Invisible is a state where the model is not shown. States can be set with `model.setState(String state);` An example of how to use states can be found [here](https://github.com/WorldSeedMMO/WorldSeedEntityEngine/blob/8709fa52a3d3f40f19237044aa6ab8dbffd0f682/src/test/java/GemGolem/GemGolemMob.java#L89)
+By default three model states exist - `hit`, `invisible` and `normal`. States define what texture is used when the model is drawn. `hit` is a variant of the `normal` texture with a red filter added. Invisible is a state where the model is not shown. States can be set with `model.setState(String state);` An example of how to use states can be found [here](https://github.com/WorldSeedGames/WorldSeedEntityEngine/blob/8709fa52a3d3f40f19237044aa6ab8dbffd0f682/src/test/java/GemGolem/GemGolemMob.java#L89)
