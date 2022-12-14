@@ -1,5 +1,5 @@
 ### Part
-Part bones are the bones used to render the model. All bones are this type be default.
+Part bones are the bones used to render the model. All bones are this type by default.
 
 ### Hitbox
 This is a bone that has the name format `hitbox_<size>_<anything else here>`. This bone will be rendered as a hitboxes with the given size. Hitboxes move with animations just like all the other bones, allowing for precise hitboxes. Any number of hitboxes can exist.
