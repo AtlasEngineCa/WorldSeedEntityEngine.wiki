@@ -10,6 +10,16 @@ This bone is used to display names, or a health bar over entities. This bone is 
 ### VFX
 VFX bones are used for animations. No entity is created for this bone type. Bones of this type can have their location queried from the model, using `Point getVFX(String name);`. This bone is primarily used for animation effects. In the [demo](https://github.com/WorldSeedGames/WorldSeedEntityEngine/blob/master/src/test/java/GemGolem/GemGolemAttackGoal.java), there is an example attack which uses vfx bones to create particles when the attack is run.
 
+### Loader
+**NOTE: Loader bones can only be used with zombie model types.**
+
+Loader bones connect a bone to a `loader` with an invisible leash. If a `loader` bone is visible, the corresponding bone will not be culled. The format for this bone is `loader_<loader slime size>_<name of bone to load>`
+
+### Global Loader
+**NOTE: Loader bones can only be used with zombie model types.**
+
+This bone type will connect all model parts to one loader slime. The format is `globalloader_<loader slime size>`
+
 ### Head
 Head bones are for a head that move separately from the body. Name this bone `head`. To set the head bone rotation, use `setHeadRotation` on your extended `GenericModelImpl` object.
 
