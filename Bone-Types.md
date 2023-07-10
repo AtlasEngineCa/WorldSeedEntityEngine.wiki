@@ -15,15 +15,3 @@ Head bones are for a head that move separately from the body. Name this bone `he
 
 ### Seat
 Seat bones are where the riding entity will sit. One bone can be this type, and it is called `seat`.
-
-## Deprecated
-
-### Loader
-**NOTE: Loader bones can only be used with zombie model types.**
-
-Loader bones connect a bone to a `loader` with an invisible leash. If a `loader` bone is visible, the corresponding bone will not be culled. The format for this bone is `loader_<loader slime size>_<name of bone to load>`
-
-### Global Loader
-**NOTE: Loader bones can only be used with zombie model types.**
-
-This bone type will connect all model parts to one loader slime. The format is `globalloader_<loader slime size>`
