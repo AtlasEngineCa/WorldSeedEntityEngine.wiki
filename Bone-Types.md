@@ -2,7 +2,7 @@
 Part bones are the bones used to render the model. All bones are this type by default.
 
 ### Hitbox
-This is a bone that has the name format `hitbox`. This bone will be rendered as a hitboxes with the given size. Hitboxes move with animations just like all the other bones, allowing for precise hitboxes. Any number of hitboxes can exist.
+This is a bone that contains the string `hitbox` in its name. The hitbox bone must contain one cube, which defines the area of the hitbox.
 
 ### Nametag
 This bone is used to display names, or a health bar over entities. This bone is optional, and only one can exist. Bones will become this type when given the name `nametag`.
