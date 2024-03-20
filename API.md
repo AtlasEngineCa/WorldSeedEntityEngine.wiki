@@ -15,15 +15,17 @@ Feel free to use the resource pack in the demo server
 
 
 ```
-ModelParser.parse(BASE_PATH.resolve("resourcepack/assets/wsee"), MODEL_PATH, BASE_PATH);
+var config = PackBuilder.Generate(BASE_PATH.resolve("bbmodel"), BASE_PATH.resolve("resourcepack"), MODEL_PATH);
+FileUtils.writeStringToFile(BASE_PATH.resolve("model_mappings.json").toFile(), config.modelMappings(), Charset.defaultCharset());
 ```
-Next, call the `parse` method from ModelParser and tell it where your copied resource pack is, and where your `models/` folder is. This is the folder described above, containing your custom entity models. Calling this method will generate a `model_mappings.json` file in `BASE_PATH`, which is used in the following steps.
+Next, this will generate a `model_mappings.json` file which is used in the following steps.
 
 This step will add necessary files to your resource pack. After this step is complete, you must zip the resource pack before sending it to clients.
 
 # Loading your Models
 ```
-ModelEngine.loadMappings(BASE_PATH.resolve("model_mappings.json"), MODEL_PATH);
+Reader mappingsData = new InputStreamReader(new FileInputStream(BASE_PATH.resolve("model_mappings.json").toFile()));
+ModelEngine.loadMappings(mappingsData, MODEL_PATH);
 ```
 
 Specify where your models are located, and where your mapping file is.
