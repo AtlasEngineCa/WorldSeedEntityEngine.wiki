@@ -18,7 +18,7 @@ Feel free to use the resource pack in the demo server
 var config = PackBuilder.Generate(BASE_PATH.resolve("bbmodel"), BASE_PATH.resolve("resourcepack"), MODEL_PATH);
 FileUtils.writeStringToFile(BASE_PATH.resolve("model_mappings.json").toFile(), config.modelMappings(), Charset.defaultCharset());
 ```
-Next, this will generate a `model_mappings.json` file which is used in the following steps.
+This will generate a `model_mappings.json` file which is used in the following steps.
 
 This step will add necessary files to your resource pack. After this step is complete, you must zip the resource pack before sending it to clients.
 
