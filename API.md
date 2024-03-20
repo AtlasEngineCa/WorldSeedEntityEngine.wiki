@@ -35,38 +35,31 @@ Specify where your models are located, and where your mapping file is.
 The example below can be found in the `test` folder.
 
 ```
-public class Minimal extends GenericModelImpl {  
-    @Override  
-  public String getId() {  
-        return "steve.bbmodel";  
-  }  
-  
-    public void init(@Nullable Instance instance, @NotNull Pos position, LivingEntity masterEntity) {  
-        super.init(instance, position, new ModelConfig(  
-                ModelConfig.ModelType.ARMOUR_STAND,  
-  ModelConfig.InterpolationType.POSITION_INTERPOLATION,  
-  ModelConfig.Size.NORMAL,  
-  ModelConfig.ItemSlot.HEAD  
-  ), masterEntity);  
-  }  
+public class Minimal extends GenericModelImpl {
+    @Override
+    public String getId() {
+        return "steve.bbmodel";
+    }
+
+    public void init(@Nullable Instance instance, @NotNull Pos position) {
+        super.init(instance, position, 2.5f);
+    }
 }
 ```
 
 To create a model you must define the model ID. This is the name of the folder that the model is inside of. For example, in the demo server there is a folder `models/steve.bbmodel`, and this ID is `steve.bbmodel`.
 
-Here you can also define the `ModelConfig`. This specifies the configuration of the model. Using `ModelConfig.defaultConfig` is suggested.
-
 # Spawning Multipart Entities
 
 Multipart entities can now be spawned.
 ```
-var model = new Minimal();  
-model.init(instance, pos, masterEntity);
+var model = new Minimal();
+model.init(instance, pos);
 ```
 
 Start by creating a new instance of the model that you would like to spawn. In this example we call `new Minimal()` to create the minimal example.
 
-Next, initiate the model. This will spawn the entity in the instance and position specified. master_entity is used to define which entity is used to control mob health, physics, and pathfinding. Any living entity can be passed as the master entity.
+Next, initiate the model. This will spawn the entity in the instance and position specified.
 
 # Animating the Multipart Entity
 
