@@ -8,7 +8,7 @@ Once the `Blockbench` file is read, this data can be used to construct a `Resour
 # Rendering Models
 ![stands](https://github.com/WorldSeedMMO/WorldSeedEntityEngine/blob/master/.github/stands.png?raw=true)
 
-This system creates entities for each bone, and puts the bone texture on each entity's head. In the image above you can see this in action, using armor stands. Zombies can also be used, and provide benefits that are explained [here](https://github.com/WorldSeedMMO/WorldSeedEntityEngine/wiki/Features#zombies--armor-stands)
+This system creates a display entity entity for each bone using the bone's texture. In the image above you can see this in action. Note - This image is outdated, this library now uses display entities instead of armor stands.
 
 Whenever an animation is run or an entity is moved, each entity calculates the position it should be at and the rotation of the head. When done properly, this can make a multipart entity appear as if it is one single entity.
 
