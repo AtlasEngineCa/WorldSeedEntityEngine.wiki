@@ -13,4 +13,4 @@ This system creates a display entity entity for each bone using the bone's textu
 Whenever an animation is run or an entity is moved, each entity calculates the position it should be at and the rotation of the head. When done properly, this can make a multipart entity appear as if it is one single entity.
 
 # Hitboxes
-Invisible slimes are used as hitboxes. Attacks are forwarded to their master entity.
+Invisible interaction entities are used as hitboxes. Attacks are forwarded to their master entity.
