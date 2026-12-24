@@ -1,8 +1,5 @@
-# [Model Engine](https://www.spigotmc.org/resources/conxeptworks-model-engine%E2%80%94ultimate-custom-entity-model-manager-1-14-1-18-2.79477/)
-This is a paid, closed source plugin for Spigot. It is by far the most popular multipart entity system that exists.
+- [Model Engine](https://mythiccraft.io/index.php?resources/model-engine%E2%80%94ultimate-entity-model-manager-1-19-4-26-2.1213/) is a paid plugin for Paper.
+- [hephaestus-engine](https://github.com/unnamed/hephaestus-engine) is open source and supports Paper and Minestom.
+- [ModelAPI](https://gitlab.com/Ticxo/ModelAPI/-/tree/master/) supports Spigot.
 
-# [hephaestus-engine](https://github.com/unnamed/hephaestus-engine)
-This is an open source model system that supports both Spigot and Minestom.
-
-# [ModelAPI](https://gitlab.com/Ticxo/ModelAPI/-/tree/master/)
-Supports Spigot
+The README [compares WSEE with Model Engine and hephaestus-engine](https://github.com/AtlasEngineCa/WorldSeedEntityEngine#comparison-with-other-engines).

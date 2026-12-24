@@ -1,34 +1,30 @@
+An emote is an animation played on a player skin. WSEE shows the skin as a model of its own, called `EmotePlayer`.
 
-## A full example of the steps described below can be found [here](https://github.com/WorldSeedGames/WorldSeedEntityEngine/blob/master/src/test/java/emotes/EmoteExample.java)
+## 1. Make the animation
 
-# Generating Animations
-### Creating .animation file
-Create animations for [this](https://github.com/WorldSeedGames/WorldSeedEntityEngine/blob/master/emote/template.bbmodel) model. The model can be opened with blockbench. Once the animations are created, you can export them from blockbench as a .animation file.
+1. Open [`emote/template.bbmodel`](https://github.com/AtlasEngineCa/WorldSeedEntityEngine/blob/master/emote/template.bbmodel) in Blockbench.
+2. Animate the bones `Head`, `Body`, `RightArm`, `LeftArm`, `RightLeg` and `LeftLeg`. Don't rename them.
+3. Export the animations as a `.animation.json` file.
 
-### Extending EmotePlayer
-Start by creating a class that extends `EmotePlayer`. 
-```
-public class EmoteExample extends EmotePlayer {
-}
-```
+## 2. Play it
 
-### Registering animations
-```
-Map<String, JsonObject> ANIMATIONS = ModelLoader.parseAnimations(ANIMATION_STRING);
-```
+```java
+PlayerSkin skin = PlayerSkin.fromUsername("Notch");
+EmotePlayer actor = new EmotePlayer(world, position, skin);
 
-The parseAnimations utility can be used to get a map containing the animation name and animation data. Pass this object to the `loadEmotes` method
-
-```
-public EmoteExample(Instance instance, Pos pos, PlayerSkin skin) {  
-	super(instance, pos, skin);  
-	loadEmotes(ANIMATIONS);  
-}
+String json = Files.readString(Path.of("emotes/wave.animation.json"));
+actor.loadEmotes(ModelLoader.parseAnimations(json));
+actor.animations().playOnce("wave");
 ```
 
-### Playing emotes
-```
-getAnimationHandler().playRepeat("dab");
+`"wave"` is the name of the animation in Blockbench. Emotes are loaded while the server runs, so they are not in the generated `Models` class.
+
+## Walking and looking around
+
+```java
+actor.setVanillaAnimationsEnabled(false);
 ```
 
-You can get the animation handler and play emotes the same way emotes can be played for normal models.
+An `EmotePlayer` walks, looks around, swings its arms and holds items like a normal player. This turns it off, for an animation that controls the whole body.
+
+An `EmotePlayer` cannot be hurt, and it is always drawn on the CPU. More in the [API guide](https://github.com/AtlasEngineCa/WorldSeedEntityEngine/blob/master/docs/api.md#player-emotes).
